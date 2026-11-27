@@ -40,7 +40,7 @@ Each layer has to make sense on its own.
 
 | Case study | Proves | Status |
 |---|---|---|
-| Cube/Weight Discovery (id 10) | Root-causing problems in the field | Published; flagged for re-validation (status is "approved, in backlog") |
+| Cube/Weight Discovery (id 10, "Tracing Overweight Trucks to a $42M Data Gap") | Root-causing problems in the field | Published; re-validated 2026-11-27 |
 | AskAtlas / AI-Powered Decision Engine (id 9) | Influencing people with a working prototype | Published |
 | Figma-to-Code Pipeline (id 12) | Technical depth + raising others' skills | Published |
 | Embedded Design Operating Model (id 11) | Organizational strategy | Published |
