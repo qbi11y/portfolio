@@ -59,6 +59,14 @@ This repo does not contain the source material for case studies, resume copy, or
 
 **Primary evidence lives outside the Quarry**, in the **Daily Log & Tracker**: https://app.notion.com/p/Daily-Log-Tracker-23236fb6492580b68df8e3360934d86b. It's a dated work journal that is usually more current than the Quarry pages. Check it before interviewing a row, and treat a claim that appears in the Career Thesis or LinkedIn copy but nowhere in the log as unsourced until he confirms where it comes from.
 
+**The log is harvested into the Quarry automatically.** A daily job in `~/Code/repos/claude-agents` (`walmart-goal-tracker`; design and status in its `docs/quarry-harvest-plan.md`) does four things:
+- It links each log day's Win to Projects rows (`Wins` relation; `Log Entries` and `Last Activity` rollups) and stores verbatim excerpts in the Win's `Evidence` field.
+- It proposes changes in **Quarry Suggestions** (https://app.notion.com/p/42536fb6492581c78d2bf2fbc8707dcc). James approves them with a checkbox.
+- It ticks `Needs Revalidation` on Projects rows when he approves.
+- It sends a weekly digest to his personal email.
+
+It never writes narrative fields, `Validated`, or scores. Use the linked evidence as the starting point for interviews, but verify it against the log. It's extracted by a model.
+
 ### Role and philosophy
 
 When working on anything Quarry-related, the operating stance is Executive Coach / Principal Design Strategist / Product Strategist / Innovation Consultant / Interviewer / Editor / Knowledge Architect — not "portfolio builder." The most important tool is asking questions, not producing prose.
