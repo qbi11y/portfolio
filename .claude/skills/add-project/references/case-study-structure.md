@@ -40,12 +40,13 @@ Each layer has to make sense on its own.
 
 | Case study | Proves | Status |
 |---|---|---|
-| Cleburne / Network-Scale Data Discovery (id 10) | Root-causing problems in the field | Published |
+| Cube/Weight Discovery (id 10) | Root-causing problems in the field | Published; flagged for re-validation (status is "approved, in backlog") |
 | AskAtlas / AI-Powered Decision Engine (id 9) | Influencing people with a working prototype | Published |
 | Figma-to-Code Pipeline (id 12) | Technical depth + raising others' skills | Published |
 | Embedded Design Operating Model (id 11) | Organizational strategy | Published |
 | DC Ops Hub Rollout | Scaling through other people's work (the leadership gap) | Needs interview |
 | Engineering-engagement redirect | Judgment and resilience (the "have they failed?" gap) | Needs a home |
+| QA Ways of Working | Systems over screens: designing work out of the system instead of adding tools | Validated 2026-11-27. On hold until the Lydia log analysis gives a measured result |
 
 Update this table whenever a case study is published.
 
