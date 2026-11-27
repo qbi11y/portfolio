@@ -1,7 +1,7 @@
 import React from "react";
 
 const DiscoveryDiagram = () => (
-    <svg className="diagram" viewBox="0 0 760 190" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Diagram: hand-tagged sizing gave way to precise per-SKU scanning, validated as a $40M+ opportunity">
+    <svg className="diagram" viewBox="0 0 760 190" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Diagram: hand-tagged sizing gave way to precise per-SKU scanning, projected as a $42M opportunity">
         <g className="diagram-node">
             <rect x="30" y="40" width="130" height="86" rx="6" className="diagram-icon-shape diagram-icon-shape--front" />
             <text x="95" y="76" textAnchor="middle" className="diagram-tag-text">S</text>
@@ -28,7 +28,7 @@ const DiscoveryDiagram = () => (
         <path d="M602 86 L616 96 L602 106" className="diagram-arrow-head" />
 
         <g className="diagram-node">
-            <text x="690" y="90" textAnchor="middle" className="diagram-stat-value">$40M+</text>
+            <text x="690" y="90" textAnchor="middle" className="diagram-stat-value">$42M</text>
             <text x="690" y="115" textAnchor="middle" className="diagram-label">Validated</text>
         </g>
     </svg>

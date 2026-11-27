@@ -641,14 +641,14 @@
         }]
     },
     "10": {
-        "name": "Network-Scale Data Discovery",
+        "name": "Tracing Overweight Trucks to a $42M Data Gap",
         "icon": "/icons/predictive-analytics.png",
         "iconAlt": "predictive analytics icon",
         "headerImage": "",
         "active": true,
         "sections": [
         {
-            "header": "Network-Scale Data Discovery",
+            "header": "Tracing Overweight Trucks to a $42M Data Gap",
             "content": [{
                 "text": "Role: Design Technologist, Field Researcher\\Tools: Excel, Rapid Prototyping"
             }]
@@ -662,20 +662,20 @@
         {
             "header": "Solution",
             "content": [{
-                "callout": "A scrappy field prototype led to a validated $40M+ network-wide opportunity.",
-                "text": "Working directly alongside the team, I traced the problem upstream — the issue wasn't how trucks were loaded, it was inaccurate data coming in earlier in the process. I built a quick, low-fidelity system in the field — tagging items by rough size and tracking it by hand — to prove that better data would reduce the rework. That experiment led to a bigger discovery: more precise, already-available data could solve the problem even better than my interim fix. I proposed shifting to that more precise approach and worked with a UX designer to update the receiving workflow to support it."
+                "callout": "A scrappy field prototype surfaced a $42M projected opportunity, and data the operation already had but wasn't using.",
+                "text": "Working directly alongside the team, I traced the problem upstream — the issue wasn't how trucks were loaded, it was inaccurate data coming in earlier in the process. I built a quick, low-fidelity system in the field — tagging items by rough size and tracking it by hand — to prove that better data would reduce the rework. When we presented it, Operations pointed out that accurate item data already existed, and no one was using it for this. My stopgap is what made that visible. We redesigned around the existing data, and I directed a UX designer's update to the receiving workflow."
             }]
         },
         {
             "header": "Challenges",
             "content": [{
-                "text": "The instinct in a big organization is to trust the existing system. But an experienced operator on the floor didn't trust the data he was given, and worked around it with his own tribal knowledge. Learning to treat that distrust as a signal — not noise — is what led to the real root cause."
+                "text": "The instinct in a big organization is to trust the existing system. But an experienced operator on the floor didn't trust the data he was given, and worked around it with his own tribal knowledge. Learning to treat that distrust as a signal — not noise — is what led to the real root cause. I also got something wrong: I never asked Operations up front whether better data already existed. I assumed that if they'd asked us to look, it wasn't in use. Now I ask the obvious question anyway. It's the 'is it plugged in?' check, and sometimes it isn't."
             }]
         },
         {
             "header": "Outcome",
             "content": [{
-                "text": "The finding was packaged into a business case and validated with finance, landing on a projected $40M+ in annual network-wide savings. The effort has since been formally prioritized and is being scoped for the resources needed to build it out."
+                "text": "The finding was packaged into a business case and validated with finance, landing on a projected $42M in annual network-wide savings. A director's team turned the design into the requirements Product used to prioritize it, and the receiving workflow update was approved into the product backlog. It isn't scheduled for build yet."
             }]
         },
         {
