@@ -3,6 +3,7 @@ import { useParams, useNavigate, Link } from "react-router-dom";
 import caseStudies from '../../data/caseStudies.json';
 import PipelineDiagram from './PipelineDiagram';
 import DiscoveryDiagram from './DiscoveryDiagram';
+import BeforeAfter from './BeforeAfter';
 
 const diagrams = {
     pipeline: PipelineDiagram,
@@ -51,6 +52,8 @@ const CaseStudy = () => {
                 <p className="case-study--label">The Approach</p>
                 <p className="case-study--body">{study.approach}</p>
             </section>
+
+            {study.beforeAfter && <BeforeAfter data={study.beforeAfter} />}
 
             {Diagram && (
                 <div className="case-study--diagram">

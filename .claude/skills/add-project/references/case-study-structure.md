@@ -69,6 +69,7 @@ Update this table whenever a case study is published.
 | Outcome | `result` | ✅ |
 | Still open | `openQuestions` | ❌ not yet |
 | Evidence | `quote` (`{ text, attribution }`), `diagram` (`pipeline` \| `discovery`) | ✅ |
+| UI evidence | `beforeAfter` (`{ label?, before: { src, alt, caption? }, after: {…}, credit? }`), images under `/public/images/<project>/` | ✅ (after The Approach; hidden unless both images exist). Credit whoever built the screens. |
 | What this proves | `takeaway` | ✅ (labeled "Why It Matters") |
 
 When a field isn't rendered yet, still write it so the data is complete, and tell James it won't show until `CaseStudy.js` is updated. Update the ✅/❌ column when the component changes.
