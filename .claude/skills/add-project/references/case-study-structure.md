@@ -69,7 +69,9 @@ Update this table whenever a case study is published.
 | Outcome | `result` | ✅ |
 | Still open | `openQuestions` | ❌ not yet |
 | Evidence | `quote` (`{ text, attribution }`), `diagram` (`pipeline` \| `discovery`) | ✅ |
-| UI evidence | `beforeAfter` (`{ label?, before: { src, alt, caption? }, after: {…}, credit? }`), images under `/public/images/<project>/` | ✅ (after The Approach; hidden unless both images exist). Credit whoever built the screens. |
+| UI evidence | `beforeAfter` (`{ label?, before: { src, alt, caption? }, after: {…}, credit? }`), images under `/public/images/case-studies/<project-slug>/` | ✅ (after The Approach; hidden unless both images exist). Credit whoever built the screens. |
 | What this proves | `takeaway` | ✅ (labeled "Why It Matters") |
+
+**Case study images** live in `public/images/case-studies/<project-slug>/`, one folder per case study (kebab-case project name). There are folders for `cube-weight-discovery`, `askatlas`, `embedded-design-operating-model`, `figma-to-code-pipeline` and `qa-ways-of-working`. For a new project, create its folder with a `.gitkeep`. Name before/after screens `before.png` and `after.png`, and give other images descriptive kebab-case names. In JSON, reference them from the site root, e.g. `"/images/case-studies/cube-weight-discovery/before.png"`; the component adds the GitHub Pages sub-path. Anything in `public/` is publicly served, so check every image for company names, internal system names, IDs and people's names before committing.
 
 When a field isn't rendered yet, still write it so the data is complete, and tell James it won't show until `CaseStudy.js` is updated. Update the ✅/❌ column when the component changes.
