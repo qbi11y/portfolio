@@ -1,47 +1,67 @@
 import React from "react";
 
 /**
- * Side-by-side "before / after" screens for a case study.
+ * "Before / after" screens for a case study.
  *
  * Driven by an optional `beforeAfter` field in caseStudies.json:
  *
  *   "beforeAfter": {
- *     "label": "The Redesign",                       // optional section label
- *     "before": { "src": "/images/x/before.png", "alt": "…", "caption": "…" },
- *     "after":  { "src": "/images/x/after.png",  "alt": "…", "caption": "…" },
- *     "credit": "Screens updated by a UX designer under my direction."  // optional
+ *     "label": "The Redesign",                  // optional section label
+ *     "device": "phone",                        // optional: "phone" shows screens at phone size
+ *     "before": { "src": "/images/case-studies/x/before.png", "alt": "…", "caption": "…" },
+ *     "after":  [ { "src": "…/after.png", … }, { "src": "…/after-summary.png", … } ],
+ *     "credit": "Screens updated by a UX designer under my direction."   // optional
  *   }
  *
- * `src` is relative to /public, like the rest of the site's images, so it
- * works under the GitHub Pages sub-path. Renders nothing unless both images
- * are present, so a half-filled entry can't show a broken layout. Images open
- * full size in a new tab, because UI screenshots are unreadable when shrunk.
+ * `before` and `after` each take one screen or an array of screens (steps in
+ * a flow). `src` is relative to /public, like the rest of the site's images,
+ * so it works under the GitHub Pages sub-path.
+ *
+ * Renders nothing unless both sides have at least one image, so a half-filled
+ * entry can't show a broken layout. Each image opens full size in a new tab.
+ *
+ * Phone screenshots are shown at (close to) their real size rather than
+ * stretched to the column, which would blur them.
  *
  * @param {{ data: object }} props - The case study's `beforeAfter` object.
  */
+
+/** Normalize one screen or a list of screens into a list of valid screens. */
+const toScreens = value =>
+    (Array.isArray(value) ? value : value ? [value] : []).filter(item => item && item.src);
+
 const BeforeAfter = ({ data }) => {
-    const panels = [
-        { key: "before", tag: "Before", item: data?.before },
-        { key: "after", tag: "After", item: data?.after },
+    const sides = [
+        { key: "before", tag: "Before", screens: toScreens(data?.before) },
+        { key: "after", tag: "After", screens: toScreens(data?.after) },
     ];
-    if (panels.some(p => !p.item?.src)) return null;
+    if (sides.some(side => side.screens.length === 0)) return null;
+
+    const deviceClass = data.device === "phone" ? " before-after--phone" : "";
 
     return (
-        <section className="case-study--before-after" aria-label={data.label || "Before and after"}>
+        <section className={`case-study--before-after${deviceClass}`} aria-label={data.label || "Before and after"}>
             <p className="case-study--label">{data.label || "Before & After"}</p>
             <div className="before-after--grid">
-                {panels.map(({ key, tag, item }) => {
-                    const url = process.env.PUBLIC_URL + item.src;
-                    return (
-                        <figure key={key} className={`before-after--panel before-after--${key}`}>
-                            <span className="before-after--tag">{tag}</span>
-                            <a href={url} target="_blank" rel="noopener noreferrer" title="Open full size">
-                                <img src={url} alt={item.alt || `${tag} screen`} loading="lazy" />
-                            </a>
-                            {item.caption && <figcaption>{item.caption}</figcaption>}
-                        </figure>
-                    );
-                })}
+                {sides.map(({ key, tag, screens }) => (
+                    <div key={key} className={`before-after--side before-after--${key}`}>
+                        <span className="before-after--tag">{tag}</span>
+                        <div className="before-after--screens">
+                            {screens.map((item, index) => {
+                                const url = process.env.PUBLIC_URL + item.src;
+                                const fallbackAlt = screens.length > 1 ? `${tag} screen, step ${index + 1}` : `${tag} screen`;
+                                return (
+                                    <figure key={item.src} className="before-after--panel">
+                                        <a href={url} target="_blank" rel="noopener noreferrer" title="Open full size">
+                                            <img src={url} alt={item.alt || fallbackAlt} loading="lazy" />
+                                        </a>
+                                        {item.caption && <figcaption>{item.caption}</figcaption>}
+                                    </figure>
+                                );
+                            })}
+                        </div>
+                    </div>
+                ))}
             </div>
             {data.credit && <p className="before-after--credit">{data.credit}</p>}
         </section>

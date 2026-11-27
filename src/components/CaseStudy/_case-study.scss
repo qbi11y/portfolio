@@ -228,8 +228,8 @@ $serif: Georgia, 'Iowan Old Style', 'Times New Roman', serif;
     }
 }
 
-// Before / after screens (BeforeAfter.js). Side by side on desktop, stacked on
-// phones, where two screenshots next to each other would be unreadable.
+// Before / after screens (BeforeAfter.js). Desktop: before and after side by
+// side. Phones: stacked. Each side can hold several screens (steps in a flow).
 .case-study--before-after {
     margin: 2.5em 0;
 }
@@ -237,16 +237,24 @@ $serif: Georgia, 'Iowan Old Style', 'Times New Roman', serif;
 .before-after--grid {
     display: grid;
     grid-template-columns: 1fr;
-    gap: 1.5em;
+    gap: 2em;
     margin-top: .75em;
 
     @media screen and (min-width: 769px) {
-        grid-template-columns: 1fr 1fr;
+        grid-template-columns: auto 1fr;
+        align-items: start;
     }
+}
+
+.before-after--screens {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1.25em;
 }
 
 .before-after--panel {
     margin: 0;
+    flex: 1 1 16em;
 
     img {
         display: block;
@@ -263,6 +271,12 @@ $serif: Georgia, 'Iowan Old Style', 'Times New Roman', serif;
         line-height: 1.5;
         margin-top: .6em;
     }
+}
+
+// Phone screenshots: keep them near their real width (360px) so they stay sharp.
+.before-after--phone .before-after--panel {
+    flex: 0 1 15em;
+    max-width: 15em;
 }
 
 .before-after--tag {

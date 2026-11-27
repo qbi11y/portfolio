@@ -23,6 +23,16 @@
         "tools": "Excel, Rapid Prototyping",
         "heroStat": { "value": "$42M", "label": "projected annual network savings" },
         "diagram": "discovery",
+        "beforeAfter": {
+            "label": "The Redesign",
+            "device": "phone",
+            "before": { "src": "/images/case-studies/cube-weight-discovery/before.png", "alt": "Receiving screen showing the current slot size with a dropdown to change it by hand", "caption": "The receiver sets the slot size by hand." },
+            "after": [
+                { "src": "/images/case-studies/cube-weight-discovery/after.png", "alt": "Receiving screen where cases per layer is pre-filled from item data and the receiver enters the number of layers", "caption": "Cases per layer (Ti) comes from existing item data. The receiver only confirms the layers (Hi)." },
+                { "src": "/images/case-studies/cube-weight-discovery/after-summary.png", "alt": "Pallet summary showing Ti x Hi of 12 by 4 recorded with the received item", "caption": "Ti × Hi is recorded with the pallet, so the system has real dimensions to work from." }
+            ],
+            "credit": "Receiving screens updated by a UX designer under my direction."
+        },
         "problem": "A regional operations leader at a Fortune 50 grocery distribution network asked me to look into a recurring problem: delivery trucks were consistently either poorly loaded or coming back overweight, and nobody could pin down why. I spent a week embedded on-site to find out.",
         "approach": "Working directly alongside the team, I traced the problem upstream — the issue wasn't how trucks were loaded, it was inaccurate data coming in earlier in the process. I built a quick, low-fidelity system in the field — tagging items by rough size and tracking it by hand — to prove that better data would reduce the rework. When we presented it, Operations pointed out that accurate item data already existed, and no one was using it for this. My stopgap is what made that visible. We redesigned around the existing data, and I directed a UX designer's update to the receiving workflow.",
         "callout": "A scrappy field prototype surfaced a $42M projected opportunity, and data the operation already had but wasn't using.",

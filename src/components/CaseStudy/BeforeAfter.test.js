@@ -29,3 +29,20 @@ describe("BeforeAfter", () => {
         expect(container).toBeEmptyDOMElement();
     });
 });
+
+describe("BeforeAfter with several screens", () => {
+    test("renders every step on a side, with step-numbered fallback alt text", () => {
+        render(<BeforeAfter data={{
+            device: "phone",
+            before: { src: "/b.png", alt: "Old" },
+            after: [{ src: "/a1.png" }, { src: "/a2.png", alt: "Summary" }],
+        }} />);
+        expect(screen.getByAltText("After screen, step 1")).toBeInTheDocument();
+        expect(screen.getByAltText("Summary")).toBeInTheDocument();
+    });
+
+    test("ignores array entries with no src and hides if nothing valid remains", () => {
+        const { container } = render(<BeforeAfter data={{ before: { src: "/b.png" }, after: [{ alt: "x" }] }} />);
+        expect(container).toBeEmptyDOMElement();
+    });
+});
